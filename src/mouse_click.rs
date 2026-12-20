@@ -130,7 +130,7 @@ unsafe extern "system" fn mouse_hook(code: i32, wparam: WPARAM, lparam: LPARAM) 
         let point = unsafe { (*event).pt };
         POINTER_X.store(point.x, Ordering::Relaxed);
         POINTER_Y.store(point.y, Ordering::Relaxed);
-        return LRESULT(1);
+        // Let the move through so the cursor keeps moving while held.
     }
 
     if wparam.0 == WM_LBUTTONUP as usize && POINTER_DOWN.load(Ordering::Relaxed) {
@@ -146,7 +146,6 @@ unsafe extern "system" fn mouse_hook(code: i32, wparam: WPARAM, lparam: LPARAM) 
                 send_color(color);
             }
         }
-        return LRESULT(1);
     }
 
     unsafe { CallNextHookEx(None, code, wparam, lparam) }
