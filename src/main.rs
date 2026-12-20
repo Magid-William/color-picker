@@ -33,7 +33,18 @@ impl Render for Picker {
     }
 }
 
+fn starts_in_pick_mode<I, S>(args: I) -> bool
+where
+    I: IntoIterator<Item = S>,
+    S: AsRef<str>,
+{
+    args.into_iter()
+        .any(|arg| matches!(arg.as_ref(), "--pick" | "-p"))
+}
+
 fn main() {
+    let start_in_pick_mode = starts_in_pick_mode(std::env::args().skip(1));
+
     // create the color sharing channel
 
     let color_receiver = match mouse_click::create_color_channel() {
@@ -52,6 +63,10 @@ fn main() {
             return;
         }
     };
+
+    if start_in_pick_mode {
+        mouse_click::start_picking();
+    }
 
     Application::new()
         .with_assets(assets::Assets)
@@ -151,5 +166,27 @@ fn main() {
         });
     if let Err(error) = mouse_click::unregister_mouse_hook(hook) {
         eprintln!("Could not remove mouse hook: {error}");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::starts_in_pick_mode;
+
+    #[test]
+    fn no_arguments_start_idle() {
+        assert!(!starts_in_pick_mode(std::iter::empty::<&str>()));
+    }
+
+    #[test]
+    fn pick_flag_starts_picking() {
+        assert!(starts_in_pick_mode(["--pick"]));
+        assert!(starts_in_pick_mode(["-p"]));
+    }
+
+    #[test]
+    fn unrelated_arguments_are_ignored() {
+        assert!(!starts_in_pick_mode(["--other", "pick"]));
+        assert!(starts_in_pick_mode(["--other", "--pick"]));
     }
 }

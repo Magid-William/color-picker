@@ -24,6 +24,12 @@ A simple Windows color picker built with Rust and GPUI. Pick colors from your sc
 4. Use the sliders to adjust the color, or click a copy icon to copy a value.
 5. Use the pin button in the title bar to toggle always-on-top mode.
 
+Start directly in picking mode with `--pick` or `-p`:
+
+```powershell
+.\target\release\color_picker.exe --pick
+```
+
 ## Build and run
 
 Requires Windows, Rust with Cargo, and Visual Studio Build Tools with the C++ build tools and Windows SDK.
