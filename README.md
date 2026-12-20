@@ -11,6 +11,7 @@ A simple Windows color picker built with Rust and GPUI. Pick colors from your sc
 ## Features
 
 - Pick colors from anywhere on your screen outside the app.
+- Hold the left mouse button and drag to sample colors continuously.
 - Adjust red, green, and blue values with sliders.
 - Preview colors and view HEX, RGB, HSL, and HSV values.
 - Copy color values to the clipboard.
@@ -19,7 +20,7 @@ A simple Windows color picker built with Rust and GPUI. Pick colors from your sc
 ## Usage
 
 1. Click **Pick** to enter picking mode.
-2. Click outside the app to sample a color. The preview, sliders, and color values update.
+2. Click outside the app to sample a color. Hold the left button and drag to keep sampling while the mouse moves.
 3. Click **Picking....** to stop picking.
 4. Use the sliders to adjust the color, or click a copy icon to copy a value.
 5. Use the pin button in the title bar to toggle always-on-top mode.
